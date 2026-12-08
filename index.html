@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost of Doing Nothing — I-10 Inner Katy</title>
+<style>
+  :root{
+    --surface:#191919;
+    --card:#232322;
+    --ink:#ffffff;
+    --ink-2:#c3c2b7;
+    --muted:#898781;
+    --rule:#383835;
+    --accent:#338ced;
+    --pending:#d03b3b;
+    --radius:10px;
+    --gap:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--surface);
+    color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:22px;
+    max-width:1180px;            /* keeps cards from ballooning on wide frames */
+    margin:0 auto;
+  }
+
+  .intro{max-width:70ch;margin:0 0 22px}
+  .intro h1{font-size:1.16rem;font-weight:600;margin:0 0 6px;letter-spacing:.01em}
+  .intro p{margin:0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+  .intro .fixed{color:var(--muted);font-style:italic;margin-top:6px;font-size:.86rem}
+
+  /* SIX tracks, each card spanning two = a 3-up grid that can also centre a trailing row.
+     With five cards the last row holds two; nudging it in by one track avoids an empty
+     slot at bottom-right, which inside an embed reads as a failed load rather than a
+     deliberate layout. Revisit the nth-child rule if the card count ever changes. */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:var(--gap);
+  }
+  .card{grid-column:span 2}
+  .grid .card:nth-child(4){grid-column:2 / span 2}
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(4,1fr)}
+    .grid .card:nth-child(4){grid-column:auto / span 2}
+    .card{height:340px}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .card,.grid .card:nth-child(4){grid-column:auto}
+    .card{height:330px}
+  }
+
+  /* ---- card shell: fixed aspect so the grid height is predictable inside an iframe ---- */
+  .card{
+    position:relative;
+    /* fixed height, not aspect-ratio: a StoryMaps iframe has a fixed height and
+       the page cannot push back, so total grid height must stay predictable */
+    height:clamp(300px,26vw,375px);
+    perspective:1400px;
+    background:none;border:0;padding:0;margin:0;
+    font:inherit;color:inherit;text-align:left;
+    cursor:pointer;
+    border-radius:var(--radius);
+  }
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .inner{
+    position:absolute;inset:0;
+    transition:transform .55s cubic-bezier(.2,.7,.3,1);
+    transform-style:preserve-3d;
+  }
+  .card[aria-pressed="true"] .inner{transform:rotateY(180deg)}
+
+  .face{
+    position:absolute;inset:0;
+    /* backface-visibility alone does NOT cull reliably here: overflow:hidden on the
+       face flattens the 3D context and both faces paint. Visibility, swapped at the
+       mid-point of the flip, is deterministic. Backface kept as belt-and-braces. */
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    visibility:hidden;
+    transition:visibility 0s linear .27s;
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--rule);
+    display:flex;flex-direction:column;
+  }
+  .front{visibility:visible}
+  .card[aria-pressed="true"] .front{visibility:hidden}
+  .card[aria-pressed="true"] .back{visibility:visible}
+
+  /* ---------------- FRONT ---------------- */
+  .front{background:var(--card)}
+  .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+  /* placeholder treatment — replaced the moment a real photo is set */
+  .photo.placeholder{
+    background-image:
+      repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 12px,transparent 12px 24px),
+      linear-gradient(160deg,#2f2f2d 0%,#1d1d1c 100%);
+  }
+  .shotnote{
+    position:absolute;top:12px;left:12px;right:12px;
+    color:var(--muted);font-size:.68rem;line-height:1.35;
+    text-transform:uppercase;letter-spacing:.06em;
+    border:1px dashed var(--rule);border-radius:6px;padding:6px 8px;
+  }
+  .scrim{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(10,10,10,.15) 0%,rgba(10,10,10,.55) 48%,rgba(10,10,10,.88) 100%);
+  }
+  /* Photo cards: keep the picture BRIGHT and only darken the band the type actually sits in.
+     An even scrim across the whole frame dims the photograph for no benefit — the top two
+     thirds carry no text. The type is protected by the steep bottom ramp plus a shadow, which
+     is what lets the gradient stay off the image above it.
+     Keep this in step with any new photography — check the eyebrow, not the big figure:
+     the white figure survives almost any background, the small muted type is what breaks. */
+  .front.has-photo .photo{filter:brightness(1.12) saturate(1.06) contrast(1.03)}
+  .front.has-photo .scrim{
+    background:linear-gradient(180deg,
+      rgba(10,10,10,0)   0%, rgba(10,10,10,0)   42%,
+      rgba(10,10,10,.28) 56%, rgba(10,10,10,.72) 72%,
+      rgba(10,10,10,.93) 87%, rgba(10,10,10,.97) 100%);
+  }
+  .front.has-photo .content{text-shadow:0 1px 3px rgba(0,0,0,.85)}
+  .front.has-photo .eyebrow,
+  .front.has-photo .cue{color:var(--ink-2)}
+  .front .content{position:relative;margin-top:auto;padding:18px}
+  .eyebrow{
+    display:flex;align-items:center;gap:8px;
+    color:var(--muted);font-size:.68rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.09em;margin-bottom:10px;
+  }
+  .eyebrow .bar{width:3px;height:12px;background:var(--accent);border-radius:2px;flex:none}
+  .figure{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .figure .n{font-size:2.5rem;font-weight:700;line-height:1;letter-spacing:-.02em}
+  .figure .u{font-size:.78rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .cue{margin-top:12px;color:var(--ink-2);font-size:.72rem;display:flex;align-items:center;gap:6px}
+  .cue svg{flex:none}
+
+  /* ---------------- BACK ---------------- */
+  .back{
+    background:var(--card);
+    transform:rotateY(180deg);
+    padding:18px;
+    justify-content:flex-start;
+  }
+  .back .stats{list-style:none;margin:12px 0 0;padding:0;flex:1 1 auto;min-height:0;overflow:auto}
+  .back .stats li{
+    padding:8px 0;border-top:1px solid var(--rule);
+    font-size:.82rem;line-height:1.4;color:var(--ink);
+  }
+  .back .stats li:first-child{border-top:0;padding-top:2px}
+  .back .stats b{font-weight:700}
+  .takeaway{
+    margin-top:12px;padding-top:12px;border-top:1px solid var(--rule);
+    color:var(--ink-2);font-size:.82rem;font-style:italic;line-height:1.45;
+  }
+  .source{margin-top:10px;color:var(--muted);font-size:.66rem;line-height:1.4}
+  .flag{
+    display:inline-flex;align-items:center;gap:5px;
+    color:var(--pending);font-size:.64rem;font-weight:700;
+    text-transform:uppercase;letter-spacing:.06em;margin-top:8px;
+  }
+  .flag .dot{width:6px;height:6px;border-radius:50%;background:var(--pending);flex:none}
+
+  /* ---------------- reduced motion: crossfade, no 3D ---------------- */
+  @media (prefers-reduced-motion:reduce){
+    .inner{transform-style:flat;transition:none}
+    .card[aria-pressed="true"] .inner{transform:none}
+    .face{backface-visibility:visible;-webkit-backface-visibility:visible;
+          transition:opacity .22s linear,visibility 0s linear}
+    .back{transform:none;opacity:0;pointer-events:none}
+    .card[aria-pressed="true"] .front{opacity:0;pointer-events:none}
+    .card[aria-pressed="true"] .back{opacity:1;pointer-events:auto}
+  }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Cost of doing nothing</h1>
+  <p>Leaving the corridor as it is carries its own price. The managed lanes end near
+     Voss Road, <b>6.3 miles</b> short of I-45 and downtown.</p>
+  <p class="fixed">Select a card for the detail behind each figure.</p>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+/* ------------------------------------------------------------------
+   Content. To drop in real photography, set `img` to the file path —
+   the placeholder treatment disappears automatically.
+   Every figure is registered in scripts/check_consistency.py (just gate).
+------------------------------------------------------------------ */
+const CARDS = [
+  {
+    id:"01", currency:"Merging at Voss Road",
+    figure:"6.3", unit:"miles, no managed lanes",
+    img:null,
+    shot:"Photo 01 \u2014 I-10 at Voss Road where the managed lanes end: the HOV lanes merging into general traffic, eastbound toward the 610 interchange. Brief; no photo on file yet.",
+    stats:[
+      "The Katy Freeway managed lanes end near <b>Voss Road</b>; the gap runs to I-45",
+      "Every option adds <b>4</b> managed lanes, <b>2</b> each way, into downtown",
+      "They would carry HOV traffic from both I-10 and <b>US 290</b>"
+    ],
+    takeaway:"",
+    source:"TxDOT, I-10 Inner Katy project page (2026); TxDOT public meeting notice, May 2026.",
+    pending:null
+  },
+  {
+    id:"02", currency:"No Added Capacity",
+    figure:"7th", unit:"most congested in Texas",
+    img:null,
+    shot:"Photo 02 \u2014 I-10 eastbound between I-610 and I-45 at peak, downtown skyline ahead, long-lens queue in every lane. The ranked stretch.",
+    stats:[
+      "Ranked for the stretch from <b>I-610 to I-45</b> (2023 list, 2022 data)",
+      "<b>292,460</b> vehicles a day in 2023, about <b>20,000</b> more than 2018",
+      "About <b>130,000</b> more a day forecast by 2038 (modelled)"
+    ],
+    takeaway:"",
+    source:"Texas A&amp;M Transportation Institute, 2023 Texas 100 Most Congested Road Segments; TxDOT AADT via the Feb 2024 public meeting.",
+    pending:null
+  },
+  {
+    id:"03", currency:"Freight Left Vulnerable",
+    figure:"$130B", unit:"in freight a year",
+    img:null,
+    shot:"Photo 03 \u2014 trucks in the I-10 general lanes near downtown, container and box trailers prominent. Freight on THIS stretch, not the Port.",
+    stats:[
+      "More than <b>60 million tons</b> a year through Houston\u2019s centre",
+      "A primary route on the <b>National Highway Freight Network</b>"
+    ],
+    takeaway:"",
+    source:"TxDOT, Feb 2024 public meeting, citing its 2018 Economic Role of Freight in Texas study; TxDOT project page (2026).",
+    pending:"Underlying study figures being confirmed"
+  },
+  {
+    id:"04", currency:"Every Flood Closure",
+    figure:"85", unit:"acres of floodplain",
+    img:null,
+    shot:"Photo 04 \u2014 I-10 Inner Katy flooded during Harvey (2017) or Imelda (2019): standing water across the main lanes. Credit and location must be confirmed.",
+    stats:[
+      "Crosses about <b>85 acres</b> of the 100-year floodplain",
+      "<b>Impassable</b> in heavy rain, including Harvey (2017) and Imelda (2019)",
+      "Adds box culverts, detention and upgraded pump stations"
+    ],
+    takeaway:"",
+    source:"TxDOT, I-10 Inner Katy project page (2026).",
+    pending:null
+  },
+  {
+    id:"05", currency:"A Barrier Between Neighborhoods",
+    figure:"$2M", unit:"to study a cap park",
+    img:null,
+    shot:"Photo 05 \u2014 a cross-street over the below-grade freeway near Memorial Park or Cottage Grove, neighborhood on both sides. Houston, not a precedent from elsewhere.",
+    stats:[
+      "<b>3.2 miles</b> of freeway, White Oak Bayou to Old Katy Road",
+      "Built in the <b>1960s</b> between Heights, Cottage Grove and Rice Military",
+      "Variable Height option was requested by partners for Memorial Park"
+    ],
+    takeaway:"",
+    source:"Harris County Precinct 4, 14 Jan 2025 (USDOT Reconnecting Communities grant); TxDOT public meeting notice, May 2026.",
+    pending:null
+  }
+];
+
+const FLIP_ICON =
+  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>';
+
+const grid = document.getElementById("grid");
+
+CARDS.forEach(c => {
+  const btn = document.createElement("button");
+  btn.className = "card";
+  btn.type = "button";
+  btn.setAttribute("aria-pressed", "false");
+  btn.setAttribute("aria-label",
+    `${c.currency}: ${c.figure} ${c.unit}. Select for detail.`);
+
+  // `focus` is an optional background-position: the card crops to a fixed 1.2:1-ish box, so a
+  // photo whose subject sits off-centre (card 05's bridge, low in a 4:3 frame) gets cropped out
+  // by the default `center`. Set it per card rather than re-cropping the source file.
+  const photo = c.img
+    ? `<div class="photo" style="background-image:url('${c.img}')${c.focus ? `;background-position:${c.focus}` : ""}"></div>`
+    : `<div class="photo placeholder"></div><p class="shotnote">${c.shot}</p>`;
+
+  btn.innerHTML = `
+    <div class="inner">
+      <div class="face front${c.img ? " has-photo" : ""}">
+        ${photo}
+        <div class="scrim"></div>
+        <div class="content">
+          <div class="eyebrow"><span class="bar"></span>${c.id} · ${c.currency}</div>
+          <div class="figure"><span class="n">${c.figure}</span><span class="u">${c.unit}</span></div>
+          <div class="cue">${FLIP_ICON}<span>Select for detail</span></div>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="eyebrow"><span class="bar"></span>${c.id} · ${c.currency}</div>
+        <ul class="stats">${c.stats.map(s => `<li>${s}</li>`).join("")}</ul>
+        ${c.takeaway ? `<p class="takeaway">${c.takeaway}</p>` : ""}
+        <p class="source">${c.source}</p>
+        ${c.pending ? `<span class="flag"><span class="dot"></span>${c.pending}</span>` : ""}
+        <div class="cue" style="margin-top:12px">${FLIP_ICON}<span>Select to return</span></div>
+      </div>
+    </div>`;
+
+  const front = btn.querySelector(".front");
+  const back  = btn.querySelector(".back");
+  const sync = flipped => {
+    btn.setAttribute("aria-pressed", String(flipped));
+    // keep the hidden face out of the accessibility tree and the tab order
+    front.setAttribute("aria-hidden", String(flipped));
+    back.setAttribute("aria-hidden", String(!flipped));
+  };
+  sync(false);
+
+  btn.addEventListener("click", () =>
+    sync(btn.getAttribute("aria-pressed") !== "true"));
+  btn.addEventListener("keydown", e => {
+    if (e.key === "Escape" && btn.getAttribute("aria-pressed") === "true") {
+      e.preventDefault(); sync(false);
+    }
+  });
+
+  grid.appendChild(btn);
+});
+</script>
+</body>
+</html>
