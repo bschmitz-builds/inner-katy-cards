@@ -179,6 +179,12 @@
     .card[aria-pressed="true"] .front{opacity:0;pointer-events:none}
     .card[aria-pressed="true"] .back{opacity:1;pointer-events:auto}
   }
+  .photo-sources{margin-top:24px}
+  .photo-sources h2{font-size:1rem;font-weight:600;margin:0 0 8px}
+  .photo-sources ol{margin:0;padding-left:1.4rem;color:var(--ink-2);font-size:.82rem;line-height:1.5}
+  .photo-sources li+li{margin-top:4px}
+  .photo-sources a{color:#a9d2ff}
+  .photo-sources span::before{content:" · "}
 </style>
 </head>
 <body>
@@ -191,6 +197,17 @@
 
 <div class="grid" id="grid"></div>
 
+<section class="intro photo-sources" aria-labelledby="photo-sources-title">
+  <h2 id="photo-sources-title">Photo sources</h2>
+  <ol>
+    <li><a href="https://crosscountryroads.com/images/texas/i10eb/IMG_3098.JPG" target="_blank" rel="noopener noreferrer">Silber Road corridor reference</a><span>Cross Country Roads</span></li>
+    <li><a href="https://www.houstonchronicle.com/news/houston-texas/transportation/article/managed-lanes-I-10-highway-txdot-roads-16004520.php" target="_blank" rel="noopener noreferrer">I-10 eastbound traffic at Houston Avenue</a><span>Mark Mulligan / Houston Chronicle</span></li>
+    <li><a href="https://www.houstonchronicle.com/news/houston-texas/transportation/article/One-in-10-of-the-nation-s-worst-truck-16844726.php" target="_blank" rel="noopener noreferrer">Trucks on I-10 at Patterson Street</a><span>Marie D. De Jesús / Houston Chronicle</span></li>
+    <li><a href="https://www.chron.com/news/houston-texas/article/photos-flooding-Tropical-Depression-Imelda-SE-Texa-14452321.php" target="_blank" rel="noopener noreferrer">Tropical Storm Imelda flooding at Houston Avenue</a><span>Corey Romburg</span></li>
+    <li><a href="https://s.hdnux.com/photos/01/36/52/11/24814168/3/ratio3x2_1920.jpg" target="_blank" rel="noopener noreferrer">View from the Cohn Street bridge</a><span>Yi-Chin Lee / Houston Chronicle</span></li>
+  </ol>
+</section>
+
 <script>
 /* ------------------------------------------------------------------
    Content. To drop in real photography, set `img` to the file path —
@@ -202,7 +219,7 @@ const CARDS = [
     id:"01", currency:"No Managed Lane Option",
     figure:"6.3", unit:"mile gap to I-45",
     img:null,
-    shot:"Photo 01 \u2014 I-10 at Voss Road where the managed lanes end: HOV traffic merging into the general-purpose lanes, eastbound. Brief; no photo on file yet.",
+    shot:"Silber Road corridor reference. Photo source 01 below.",
     stats:[
       "Drivers reach congestion at <b>Voss Road</b> with no managed lane option",
       "Extends <b>four</b> managed lanes into downtown, two in each direction",
@@ -216,7 +233,7 @@ const CARDS = [
     id:"02", currency:"No Added Capacity",
     figure:"7th", unit:"most congested roadway in Texas",
     img:null,
-    shot:"Photo 02 \u2014 I-10 eastbound inside the Loop at peak, downtown skyline ahead, long-lens queue in every lane.",
+    shot:"I-10 eastbound traffic at Houston Avenue. Photo source 02 below.",
     stats:[
       "Ranked by the Texas Transportation Institute in <b>2023</b>",
       "About <b>20,000</b> more vehicles a day between 2018 and 2023",
@@ -230,7 +247,7 @@ const CARDS = [
     id:"03", currency:"A Primary Route for U.S. Freight",
     figure:"$130B", unit:"in freight each year",
     img:null,
-    shot:"Photo 03 \u2014 trucks in the I-10 general-purpose lanes near downtown, container and box trailers prominent. Freight on THIS stretch.",
+    shot:"Trucks on I-10 at Patterson Street. Photo source 03 below.",
     stats:[
       "More than <b>60 million tons</b> a year through Houston\u2019s center",
       "Part of the <b>National Highway Freight Network</b>",
@@ -244,7 +261,7 @@ const CARDS = [
     id:"04", currency:"A Vital Evacuation Route",
     figure:"85", unit:"acres of 100-year floodplain",
     img:null,
-    shot:"Photo 04 \u2014 I-10 Inner Katy flooded during Harvey (2017) or Imelda (2019): standing water across the main lanes. Credit and location must be confirmed.",
+    shot:"Tropical Storm Imelda flooding at Houston Avenue. Photo source 04 below.",
     stats:[
       "Crosses about <b>85 acres</b> of the 100-year floodplain",
       "Impassable during Hurricane <b>Harvey</b> (2017) and Tropical Storm <b>Imelda</b> (2019)",
@@ -258,7 +275,7 @@ const CARDS = [
     id:"05", currency:"A Barrier Between Neighborhoods",
     figure:"$2M", unit:"cap park feasibility grant",
     img:null,
-    shot:"Photo 05 \u2014 a cross-street over the freeway near Memorial Park or Cottage Grove, neighborhood on both sides. Houston, not a precedent from elsewhere.",
+    shot:"View from the Cohn Street bridge. Photo source 05 below.",
     stats:[
       "A freeway developed in the <b>1960s</b> that is a barrier between neighborhoods",
       "Cap park study: <b>3.2 miles</b>, Old Katy Road to White Oak Bayou",
