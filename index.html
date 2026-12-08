@@ -184,9 +184,8 @@
 <body>
 
 <div class="intro">
-  <h1>Cost of doing nothing</h1>
-  <p>Leaving the corridor as it is carries its own price. The managed lanes end near
-     Voss Road, <b>6.3 miles</b> short of I-45 and downtown.</p>
+  <h1>Cost of Doing Nothing</h1>
+  <p>Leaving the corridor as it is carries its own price.</p>
   <p class="fixed">Select a card for the detail behind each figure.</p>
 </div>
 
@@ -200,14 +199,14 @@
 ------------------------------------------------------------------ */
 const CARDS = [
   {
-    id:"01", currency:"Merging at Voss Road",
-    figure:"6.3", unit:"miles, no managed lanes",
+    id:"01", currency:"No Managed Lane Option",
+    figure:"6.3", unit:"mile gap to I-45",
     img:null,
-    shot:"Photo 01 \u2014 I-10 at Voss Road where the managed lanes end: the HOV lanes merging into general traffic, eastbound toward the 610 interchange. Brief; no photo on file yet.",
+    shot:"Photo 01 \u2014 I-10 at Voss Road where the managed lanes end: HOV traffic merging into the general-purpose lanes, eastbound. Brief; no photo on file yet.",
     stats:[
-      "The Katy Freeway managed lanes end near <b>Voss Road</b>; the gap runs to I-45",
-      "Every option adds <b>4</b> managed lanes, <b>2</b> each way, into downtown",
-      "They would carry HOV traffic from both I-10 and <b>US 290</b>"
+      "Drivers reach congestion at <b>Voss Road</b> with no managed lane option",
+      "Extends <b>four</b> managed lanes into downtown, two in each direction",
+      "A continuous path for HOV traffic from <b>I-10</b> and <b>US 290</b>"
     ],
     takeaway:"",
     source:"TxDOT, I-10 Inner Katy project page (2026); TxDOT public meeting notice, May 2026.",
@@ -215,40 +214,41 @@ const CARDS = [
   },
   {
     id:"02", currency:"No Added Capacity",
-    figure:"7th", unit:"most congested in Texas",
+    figure:"7th", unit:"most congested roadway in Texas",
     img:null,
-    shot:"Photo 02 \u2014 I-10 eastbound between I-610 and I-45 at peak, downtown skyline ahead, long-lens queue in every lane. The ranked stretch.",
+    shot:"Photo 02 \u2014 I-10 eastbound inside the Loop at peak, downtown skyline ahead, long-lens queue in every lane.",
     stats:[
-      "Ranked for the stretch from <b>I-610 to I-45</b> (2023 list, 2022 data)",
-      "<b>292,460</b> vehicles a day in 2023, about <b>20,000</b> more than 2018",
-      "About <b>130,000</b> more a day forecast by 2038 (modelled)"
+      "Ranked by the Texas Transportation Institute in <b>2023</b>",
+      "About <b>20,000</b> more vehicles a day between 2018 and 2023",
+      "Another <b>130,000</b> a day projected by 2038, with no added capacity"
     ],
     takeaway:"",
-    source:"Texas A&amp;M Transportation Institute, 2023 Texas 100 Most Congested Road Segments; TxDOT AADT via the Feb 2024 public meeting.",
+    source:"Texas A&amp;M Transportation Institute, 2023 Texas 100 Most Congested Road Segments; TxDOT AADT (2038 projected).",
     pending:null
   },
   {
-    id:"03", currency:"Freight Left Vulnerable",
-    figure:"$130B", unit:"in freight a year",
+    id:"03", currency:"A Primary Route for U.S. Freight",
+    figure:"$130B", unit:"in freight each year",
     img:null,
-    shot:"Photo 03 \u2014 trucks in the I-10 general lanes near downtown, container and box trailers prominent. Freight on THIS stretch, not the Port.",
+    shot:"Photo 03 \u2014 trucks in the I-10 general-purpose lanes near downtown, container and box trailers prominent. Freight on THIS stretch.",
     stats:[
-      "More than <b>60 million tons</b> a year through Houston\u2019s centre",
-      "A primary route on the <b>National Highway Freight Network</b>"
+      "More than <b>60 million tons</b> a year through Houston\u2019s center",
+      "Part of the <b>National Highway Freight Network</b>",
+      "Vulnerable to thunderstorms and hurricanes with torrential rain"
     ],
     takeaway:"",
-    source:"TxDOT, Feb 2024 public meeting, citing its 2018 Economic Role of Freight in Texas study; TxDOT project page (2026).",
-    pending:"Underlying study figures being confirmed"
+    source:"TxDOT, citing its 2018 Economic Role of Freight in Texas Study; TxDOT project page (2026).",
+    pending:null
   },
   {
-    id:"04", currency:"Every Flood Closure",
-    figure:"85", unit:"acres of floodplain",
+    id:"04", currency:"A Vital Evacuation Route",
+    figure:"85", unit:"acres of 100-year floodplain",
     img:null,
     shot:"Photo 04 \u2014 I-10 Inner Katy flooded during Harvey (2017) or Imelda (2019): standing water across the main lanes. Credit and location must be confirmed.",
     stats:[
       "Crosses about <b>85 acres</b> of the 100-year floodplain",
-      "<b>Impassable</b> in heavy rain, including Harvey (2017) and Imelda (2019)",
-      "Adds box culverts, detention and upgraded pump stations"
+      "Impassable during Hurricane <b>Harvey</b> (2017) and Tropical Storm <b>Imelda</b> (2019)",
+      "I-10 is a designated hurricane evacuation route"
     ],
     takeaway:"",
     source:"TxDOT, I-10 Inner Katy project page (2026).",
@@ -256,16 +256,16 @@ const CARDS = [
   },
   {
     id:"05", currency:"A Barrier Between Neighborhoods",
-    figure:"$2M", unit:"to study a cap park",
+    figure:"$2M", unit:"cap park feasibility grant",
     img:null,
-    shot:"Photo 05 \u2014 a cross-street over the below-grade freeway near Memorial Park or Cottage Grove, neighborhood on both sides. Houston, not a precedent from elsewhere.",
+    shot:"Photo 05 \u2014 a cross-street over the freeway near Memorial Park or Cottage Grove, neighborhood on both sides. Houston, not a precedent from elsewhere.",
     stats:[
-      "<b>3.2 miles</b> of freeway, White Oak Bayou to Old Katy Road",
-      "Built in the <b>1960s</b> between Heights, Cottage Grove and Rice Military",
-      "Variable Height option was requested by partners for Memorial Park"
+      "A freeway developed in the <b>1960s</b> that is a barrier between neighborhoods",
+      "Cap park study: <b>3.2 miles</b>, Old Katy Road to White Oak Bayou",
+      "Variable Height option strengthens connections around <b>Memorial Park</b>"
     ],
     takeaway:"",
-    source:"Harris County Precinct 4, 14 Jan 2025 (USDOT Reconnecting Communities grant); TxDOT public meeting notice, May 2026.",
+    source:"Harris County Precinct 4, 14 Jan 2025 (Reconnecting Communities Pilot Program); TxDOT public meeting notice, May 2026.",
     pending:null
   }
 ];
