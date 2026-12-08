@@ -97,7 +97,7 @@
 
   /* ---------------- FRONT ---------------- */
   .front{background:var(--card)}
-  .photo{position:absolute;inset:0;background-size:cover;background-position:center}
+  .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   /* placeholder treatment — replaced the moment a real photo is set */
   .photo.placeholder{
     background-image:
@@ -185,6 +185,8 @@
   .photo-sources li+li{margin-top:4px}
   .photo-sources a{color:#a9d2ff}
   .photo-sources span::before{content:" · "}
+  .photo-credit{display:block;margin-top:7px;font-size:.72rem;line-height:1.3;color:var(--ink)}
+  .photo-note{position:absolute;left:12px;top:12px;padding:4px 7px;background:#171717e6;color:#fff;border-radius:4px;font-size:.69rem;line-height:1.3}
 </style>
 </head>
 <body>
@@ -200,11 +202,11 @@
 <section class="intro photo-sources" aria-labelledby="photo-sources-title">
   <h2 id="photo-sources-title">Photo sources</h2>
   <ol>
-    <li><a href="https://crosscountryroads.com/images/texas/i10eb/IMG_3098.JPG" target="_blank" rel="noopener noreferrer">Silber Road corridor reference</a><span>Cross Country Roads</span></li>
+    <li><a href="https://crosscountryroads.com/photos/texas/tx-i10eb.html#9" target="_blank" rel="noopener noreferrer">Silber Road corridor reference</a><span>Cross Country Roads</span></li>
     <li><a href="https://www.houstonchronicle.com/news/houston-texas/transportation/article/managed-lanes-I-10-highway-txdot-roads-16004520.php" target="_blank" rel="noopener noreferrer">I-10 eastbound traffic at Houston Avenue</a><span>Mark Mulligan / Houston Chronicle</span></li>
     <li><a href="https://www.houstonchronicle.com/news/houston-texas/transportation/article/One-in-10-of-the-nation-s-worst-truck-16844726.php" target="_blank" rel="noopener noreferrer">Trucks on I-10 at Patterson Street</a><span>Marie D. De Jesús / Houston Chronicle</span></li>
     <li><a href="https://www.chron.com/news/houston-texas/article/photos-flooding-Tropical-Depression-Imelda-SE-Texa-14452321.php" target="_blank" rel="noopener noreferrer">Tropical Storm Imelda flooding at Houston Avenue</a><span>Corey Romburg</span></li>
-    <li><a href="https://s.hdnux.com/photos/01/36/52/11/24814168/3/ratio3x2_1920.jpg" target="_blank" rel="noopener noreferrer">View from the Cohn Street bridge</a><span>Yi-Chin Lee / Houston Chronicle</span></li>
+    <li><a href="https://www.houstonchronicle.com/neighborhood/katy/article/what-know-reader-submitted-worst-traffic-katy-19620918.php" target="_blank" rel="noopener noreferrer">View from the Cohn Street bridge</a><span>Yi-Chin Lee / Houston Chronicle</span></li>
   </ol>
 </section>
 
@@ -218,8 +220,10 @@ const CARDS = [
   {
     id:"01", currency:"No Managed Lane Option",
     figure:"6.3", unit:"mile gap to I-45",
-    img:null,
-    shot:"Silber Road corridor reference. Photo source 01 below.",
+    img:"photos/01-silber-road.jpg",
+    photoCredit:"Cross Country Roads",
+    photoAlt:"Eastbound I-10 approaching Silber Road",
+    photoNote:"Silber Road location reference",
     stats:[
       "Drivers reach congestion at <b>Voss Road</b> with no managed lane option",
       "Extends <b>four</b> managed lanes into downtown, two in each direction",
@@ -232,8 +236,10 @@ const CARDS = [
   {
     id:"02", currency:"No Added Capacity",
     figure:"7th", unit:"most congested roadway in Texas",
-    img:null,
-    shot:"I-10 eastbound traffic at Houston Avenue. Photo source 02 below.",
+    img:"photos/02-houston-avenue-queue.jpg",
+    photoCredit:"Mark Mulligan / Houston Chronicle",
+    photoAlt:"Eastbound I-10 traffic queued near Houston Avenue",
+    photoNote:"Houston Avenue queue reference",
     stats:[
       "Ranked by the Texas Transportation Institute in <b>2023</b>",
       "About <b>20,000</b> more vehicles a day between 2018 and 2023",
@@ -246,8 +252,10 @@ const CARDS = [
   {
     id:"03", currency:"A Primary Route for U.S. Freight",
     figure:"$130B", unit:"in freight each year",
-    img:null,
-    shot:"Trucks on I-10 at Patterson Street. Photo source 03 below.",
+    img:"photos/03-patterson-street-freight.jpg",
+    photoCredit:"Marie D. De Jesús / Houston Chronicle",
+    photoAlt:"Trucks in the general-purpose lanes of I-10 near Patterson Street",
+    photoNote:"",
     stats:[
       "More than <b>60 million tons</b> a year through Houston\u2019s center",
       "Part of the <b>National Highway Freight Network</b>",
@@ -260,8 +268,10 @@ const CARDS = [
   {
     id:"04", currency:"A Vital Evacuation Route",
     figure:"85", unit:"acres of 100-year floodplain",
-    img:null,
-    shot:"Tropical Storm Imelda flooding at Houston Avenue. Photo source 04 below.",
+    img:"photos/04-imelda-flood.jpg",
+    photoCredit:"Corey Romburg",
+    photoAlt:"Standing water across I-10 during Tropical Storm Imelda, viewed from Houston Avenue",
+    photoNote:"",
     stats:[
       "Crosses about <b>85 acres</b> of the 100-year floodplain",
       "Impassable during Hurricane <b>Harvey</b> (2017) and Tropical Storm <b>Imelda</b> (2019)",
@@ -274,8 +284,10 @@ const CARDS = [
   {
     id:"05", currency:"A Barrier Between Neighborhoods",
     figure:"$2M", unit:"cap park feasibility grant",
-    img:null,
-    shot:"View from the Cohn Street bridge. Photo source 05 below.",
+    img:"photos/05-cohn-street-bridge.jpg",
+    photoCredit:"Yi-Chin Lee / Houston Chronicle",
+    photoAlt:"I-10 seen from the Cohn Street pedestrian bridge",
+    photoNote:"View from Cohn Street bridge",
     stats:[
       "A freeway developed in the <b>1960s</b> that is a barrier between neighborhoods",
       "Cap park study: <b>3.2 miles</b>, Old Katy Road to White Oak Bayou",
@@ -298,24 +310,24 @@ CARDS.forEach(c => {
   btn.type = "button";
   btn.setAttribute("aria-pressed", "false");
   btn.setAttribute("aria-label",
-    `${c.currency}: ${c.figure} ${c.unit}. Select for detail.`);
+    `${c.currency}: ${c.figure} ${c.unit}. ${c.photoAlt}. Photo: ${c.photoCredit}. Select for detail.`);
 
   // `focus` is an optional background-position: the card crops to a fixed 1.2:1-ish box, so a
   // photo whose subject sits off-centre (card 05's bridge, low in a 4:3 frame) gets cropped out
   // by the default `center`. Set it per card rather than re-cropping the source file.
-  const photo = c.img
-    ? `<div class="photo" style="background-image:url('${c.img}')${c.focus ? `;background-position:${c.focus}` : ""}"></div>`
-    : `<div class="photo placeholder"></div><p class="shotnote">${c.shot}</p>`;
+  const photo = `<img class="photo" src="${c.img}" alt="${c.photoAlt}" decoding="async"${c.focus ? ` style="object-position:${c.focus}"` : ""}>`;
 
   btn.innerHTML = `
     <div class="inner">
       <div class="face front${c.img ? " has-photo" : ""}">
         ${photo}
         <div class="scrim"></div>
+        ${c.photoNote ? `<span class="photo-note">${c.photoNote}</span>` : ""}
         <div class="content">
           <div class="eyebrow"><span class="bar"></span>${c.id} · ${c.currency}</div>
           <div class="figure"><span class="n">${c.figure}</span><span class="u">${c.unit}</span></div>
           <div class="cue">${FLIP_ICON}<span>Select for detail</span></div>
+          <span class="photo-credit">Photo: ${c.photoCredit}</span>
         </div>
       </div>
       <div class="face back">
